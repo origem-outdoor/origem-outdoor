@@ -1,0 +1,20 @@
+name: Manter Supabase acordado
+
+# Faz uma consulta leve ao banco todo dia para o projeto nao hibernar
+# por inatividade (plano gratuito pausa apos ~7 dias sem uso).
+on:
+  schedule:
+    - cron: '17 9 * * *'   # todo dia, 09:17 UTC (06:17 em Brasilia)
+  workflow_dispatch: {}      # permite rodar na mao pela aba Actions
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta leve ao banco
+        run: |
+          curl -fsS --retry 4 --retry-delay 30 --retry-all-errors \
+            -H "apikey: sb_publishable_grHnLnRVVGDS2Gcn_Dd5HA_dLIz7lU3" \
+            "https://xmuwnbakycldyxudvefl.supabase.co/rest/v1/placas?select=id&limit=1"
+          echo
+          echo "Banco respondeu OK"
